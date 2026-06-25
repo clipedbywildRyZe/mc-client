@@ -23,10 +23,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
 
       - name: Make gradlew executable
-        run: chmod +x mc-client/gradlew
+        run: chmod +x gradlew
+        working-directory: mc-client
 
       - name: Build with Gradle
-        run: cd mc-client && ./gradlew build
+        run: ./gradlew build
+        working-directory: mc-client
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
@@ -34,3 +36,4 @@ jobs:
           name: mcclient-mod
           path: mc-client/build/libs/*.jar
           if-no-files-found: error
+
