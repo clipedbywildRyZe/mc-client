@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "mcclient",
+  "version": "${version}",
+  "name": "McClient",
+  "description": "A feature-rich Fabric client mod for Minecraft 1.21.1",
+  "authors": ["McClient Team"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["de.mcclient.McClient"],
+    "modmenu": ["de.mcclient.gui.ModMenuIntegration"]
+  },
+  "mixins": ["mcclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "fabric-api": "*",
+    "minecraft": "~1.21.1",
+    "java": ">=21"
+  }
+}
